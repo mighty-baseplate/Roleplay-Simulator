@@ -19,10 +19,8 @@ export async function POST(req: Request) {
       }, { status: 400 })
     }
 
-    // Create a new GoogleGenerativeAI instance with the user's API key
     const genAI = new GoogleGenerativeAI(apiKey)
 
-    // Build conversation history
     const historyText = messages
       .slice(-5)
       .map((m: ChatMessage) => `${m.role === "user" ? "User" : characterName}: ${m.content}`)
@@ -38,36 +36,24 @@ Last 5 messages: ${historyText}
 User: ${messages[messages.length - 1]?.content || ""}
 Assistant:`
 
-    // Use Gemini API
-    console.log("Sending request to Gemini API...")
     const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-001" })
     
     const result = await model.generateContent(prompt)
     const response = await result.response
     
-    // Check if response is valid
     if (!response) {
       throw new Error("No response received from Gemini API")
     }
-    
+
     const content = response.text()
-    
+
     if (!content) {
       throw new Error("Empty response from Gemini API")
     }
 
-    // Calculate token usage
     const tokensUsed = response.usageMetadata?.totalTokenCount || Math.round(content.length / 4)
-
-    // Derive emotion from response content
     const emotion = inferEmotionFromText(content)
     const ttsText = extractSelectiveTTSText(content) || ""
-
-    console.log("Gemini response:", {
-      content: content.substring(0, 100) + "...",
-      emotion,
-      tokensUsed
-    })
 
     return NextResponse.json({
       success: true,
@@ -78,12 +64,7 @@ Assistant:`
     })
   } catch (e: any) {
     const message = e?.message || "Unknown error"
-    console.error("Gemini API error details:", {
-      message,
-      status: e?.status,
-      statusText: e?.statusText,
-      error: e
-    })
+    console.error("Gemini API error:", message)
     return NextResponse.json({ 
       success: false, 
       error: `Gemini API Error: ${message}` 

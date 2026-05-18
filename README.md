@@ -1,118 +1,89 @@
-# 🎭 Roleplay Chat Simulator
+# Roleplay Simulator
 
-An immersive AI-powered roleplay chat experience featuring dynamic character emotions, text-to-speech voices, and beautiful animations.
+A browser-based chat app where you can talk to AI characters — each with their own personality, voice, and emotional expressions. Built for fun; works without a backend.
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Site-purple?style=for-the-badge)](https://roleplay-simulator.netlify.app)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/mighty-baseplate/Roleplay-Simulator)
-
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38B2AC?style=flat-square&logo=tailwind-css)
-
-## 📸 Preview
-
-<p align="center">
-  <img src="pics/preview-home.png" alt="Homepage" width="800"/>
-</p>
-
-<p align="center">
-  <img src="pics/preview-characters.png" alt="Character Selection" width="800"/>
-</p>
-
-## ✨ Features
-
-- 🤖 **AI-Powered Conversations** - Chat with characters powered by Google Gemini AI
-- 🎭 **Dynamic Emotions** - Characters express emotions through animated facial expressions
-- 🔊 **Voice Synthesis** - High-quality text-to-speech using ElevenLabs
-- 🌌 **Immersive UI** - Beautiful galaxy-themed interface with smooth animations
-- 🔐 **Privacy First** - API keys stored only in your browser's localStorage
-- 🌙 **Dark/Light Mode** - Toggle between themes
-- 📱 **Responsive** - Works on desktop and mobile
-
-## 🎮 Characters
-
-- 🧙‍♂️ **Gandalf the Grey** - The wise wizard from Middle-earth
-- 🤖 **AI Robot** - A helpful technological assistant
-- ⚔️ **Medieval Knight** - A noble warrior with tales of valor
-- 🔍 **Sherlock Holmes** - The brilliant detective of Baker Street
-- *...and more!*
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or pnpm
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/mighty-baseplate/Roleplay-Simulator.git
-cd Roleplay-Simulator
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### API Keys Setup
-
-This app uses **user-provided API keys** - no server-side configuration needed!
-
-1. **Google Gemini API** (Free tier available)
-   - Get your key at [aistudio.google.com](https://aistudio.google.com/app/apikey)
-
-2. **ElevenLabs API** (Free tier: 10,000 chars/month)
-   - Get your key at [elevenlabs.io](https://elevenlabs.io/app/settings/api-keys)
-
-3. Enter your keys in the app's Settings dialog (⚙️ icon)
-
-## 🏗️ Tech Stack
-
-| Category | Technology |
-|----------|------------|
-| Framework | Next.js 14 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS + shadcn/ui |
-| AI | Google Gemini API |
-| Voice | ElevenLabs API |
-| Deployment | Netlify / Vercel |
-
-## 📁 Project Structure
-
-```
-├── app/                    # Next.js app router pages
-│   ├── api/               # API routes (Gemini, TTS, Usage)
-│   ├── characters/        # Character selection page
-│   ├── chat/             # Chat interface
-│   └── homepage/         # Landing page
-├── components/           # React components
-│   ├── chat/            # Chat UI components
-│   ├── character/       # Character display
-│   ├── ui/              # shadcn/ui components
-│   └── ...              # Settings, GitHub link, etc.
-├── hooks/               # Custom React hooks
-├── data/                # Character configurations
-├── lib/                 # Utility functions
-└── public/              # Static assets
-```
-
-
-## 📝 License
-
-MIT License - feel free to use this project for your own purposes.
-
-## 👨‍💻 Author
-
-**mighty-baseplate**
-
-- GitHub: [@mighty-baseplate](https://github.com/mighty-baseplate)
+**Live:** https://roleplay-simulator.netlify.app
 
 ---
 
-⭐ If you like this project, give it a star!
+## What it does
+
+Pick a character and start chatting. The character responds in-character, switches facial expressions based on mood, and can read responses out loud using ElevenLabs voices. API keys are stored in your browser — nothing goes to a server.
+
+Characters currently included: Gandalf, Sherlock Holmes, a Mystical Sorceress, Sir Galahad, DJ Zyx (alien DJ), and an AI Robot.
+
+## Why I built it
+
+I wanted to play around with Gemini's API and ElevenLabs voices, and figured a roleplay format was a good excuse. The emotion detection and dynamic character images ended up being the most interesting part to build.
+
+---
+
+## Setup
+
+Requires Node 18+.
+
+```bash
+git clone https://github.com/mighty-baseplate/Roleplay-Simulator.git
+cd Roleplay-Simulator
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+### API keys
+
+You'll need two keys — both have free tiers:
+
+- **Google Gemini** — https://aistudio.google.com/app/apikey
+- **ElevenLabs** (optional, for voice) — https://elevenlabs.io/app/settings/api-keys
+
+Enter them in the settings dialog (gear icon, top right). They're saved to localStorage and never sent anywhere.
+
+---
+
+## Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS + shadcn/ui
+- Google Gemini API (`gemini-2.0-flash-001`)
+- ElevenLabs TTS
+- Deployed on Netlify
+
+---
+
+## Project structure
+
+```
+app/
+  api/          # Gemini and TTS route handlers
+  characters/   # Character selection page
+  chat/         # Chat interface (dynamic route per character)
+  homepage/     # Landing page
+components/
+  chat/         # Chat UI (bubbles, input, typing indicator)
+  character/    # Character picker and image display
+  audio/        # TTS controls
+  ui/           # shadcn/ui base components
+hooks/          # useGemmaAPI, useEmotionDetection, useAudioSystem, useApiKeys
+data/           # Character definitions (prompts, voices, images)
+types/          # TypeScript interfaces
+public/         # Character images (6 emotions per character)
+```
+
+---
+
+## Known issues / TODOs
+
+- Emotion detection is heuristic — it sometimes reads the wrong mood from a response
+- No conversation save/load; history resets on refresh
+- ElevenLabs free tier caps out at 10k chars/month, so TTS dies quietly after that
+- Mobile layout works but isn't great on small screens
+- Only 6 characters; adding new ones requires manual image preparation
+
+---
+
+## License
+
+MIT

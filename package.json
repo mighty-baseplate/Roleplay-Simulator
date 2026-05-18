@@ -8,9 +8,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/mighty-baseplate/Roleplay_simulator.git"
+    "url": "https://github.com/mighty-baseplate/Roleplay-Simulator.git"
   },
-  "homepage": "https://github.com/mighty-baseplate/Roleplay_simulator",
+  "homepage": "https://github.com/mighty-baseplate/Roleplay-Simulator",
   "license": "MIT",
   "private": true,
   "scripts": {

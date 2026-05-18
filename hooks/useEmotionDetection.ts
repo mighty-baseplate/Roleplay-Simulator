@@ -110,7 +110,6 @@ export function mapActionToEmotion(action: string | undefined | null): string {
     guffaws: "happy",
     snickers: "happy",
     titters: "happy",
-    // duplicate removed
     crows: "happy",
     exults: "happy",
     triumphs: "happy",
@@ -132,7 +131,6 @@ export function mapActionToEmotion(action: string | undefined | null): string {
     savors: "happy",
     enjoys: "happy",
     relishes: "happy",
-    // DJ Zyx specific actions
     "drops sick beat": "happy",
     "drops beat": "happy",
     "vibes to the rhythm": "happy",
@@ -156,7 +154,6 @@ export function mapActionToEmotion(action: string | undefined | null): string {
     beckons: "waving",
     summons: "waving",
     invites: "waving",
-    // trimmed list to avoid overlaps/duplicates
     ushers: "waving",
     escorts: "waving",
     guides: "waving",
@@ -165,12 +162,10 @@ export function mapActionToEmotion(action: string | undefined | null): string {
     points: "waving",
     indicates: "waving",
     motions: "waving",
-    // Mystical Sorceress specific actions
     "chants incantation": "thinking",
     "chants": "thinking",
     "casts spell": "thinking",
     "weaves magic": "thinking",
-    // removed overlapping keys to avoid duplicate mapping
 
     // Sad/melancholy
     sighs: "sad",
@@ -182,7 +177,6 @@ export function mapActionToEmotion(action: string | undefined | null): string {
     grieves: "sad",
     despairs: "sad",
     droops: "sad",
-    // AI Robot specific sad actions
     "system error": "sad",
     "processing error": "sad",
     "data corruption": "sad",
@@ -202,7 +196,6 @@ export function mapActionToEmotion(action: string | undefined | null): string {
     amazes: "surprised",
     bewilders: "surprised",
     stuns: "surprised",
-    // AI Robot specific surprise actions
     "data anomaly detected": "surprised",
     "unexpected input": "surprised",
     "processing anomaly": "surprised",
@@ -221,26 +214,18 @@ export function mapActionToEmotion(action: string | undefined | null): string {
 export function mapTextToEmotion(text: string): string {
   const t = (text || "").toLowerCase()
 
-  // Thinking indicators (expanded) - for analytical questions and problem-solving
   if (/(\*?hmm\*?|thinks|ponder|muse|consider|contemplate|strokes beard|thoughtfully|analyze|deduce|observe|examine|scrutinize|reflect|study|contemplate|meditate|riddle|computing|analyzing data|chants|casts spell|weaves magic|let me think|i need to|i should|perhaps|maybe|possibly|it depends|that's a good question|interesting question|complex question|difficult question|challenging|requires thought|need to consider)/.test(t)) return "thinking"
 
-  // Happy indicators (expanded) - for positive responses and compliments
   if (/(smile|grin|chuckl|beam|delight|joy|glad|pleased|cheer|giggle|chortle|rejoice|celebrate|wonderful|excellent|brilliant|fantastic|drops beat|vibes|cosmic beats|spins|great question|love that|enjoy|appreciate|thank you|thanks|glad you asked|happy to help|pleasure|delighted|thrilled|excited|amazing|awesome|perfect|beautiful|lovely)/.test(t)) return "happy"
 
-  // Sad indicators (expanded) - for disappointing or sympathetic responses
   if (/(sigh|sorrow|sad|lament|weep|cry|regret|melancholy|mourn|grieve|despair|unfortunate|tragic|disappointed|system error|processing error|data corruption|circuit malfunction|neural network failure|unable to compute|error detected|malfunction|sorry|unfortunately|sadly|regretfully|i wish|if only|too bad|that's too bad|disappointing|heartbreaking|tragic|unfortunate)/.test(t)) return "sad"
 
-  // Waving/greeting indicators (expanded) - exclude when explicitly thinking words present
   if (!/(riddle|think|ponder|muse|consider|contemplate|brainstorm|computing|analyzing|chants|casts spell|weaves magic|let me think|i need to|i should|perhaps|maybe|possibly|it depends|that's a good question|interesting question|complex question|difficult question|challenging|requires thought|need to consider)/.test(t) && /(wave|greet|hail|salute|tips hat|bows|welcome|hello|good day|good morning|good evening|waves staff|nice to meet|pleasure to meet|how do you do|greetings|salutations)/.test(t)) return "waving"
 
-  // Surprised indicators (expanded) - for unexpected information or revelations
   if (/(gasp|astonish|surpris|startl|shock|amaz|bewilder|stun|incredible|unbelievable|remarkable|extraordinary|data anomaly|unexpected input|processing anomaly|unprecedented data|system overload|neural spike|circuit surge|unexpected pattern|data spike|processing surge|really\?|no way|wow|oh my|that's incredible|that's amazing|i had no idea|never knew|didn't expect|unexpected|shocking|stunning|remarkable|extraordinary|fascinating|intriguing)/.test(t)) return "surprised"
 
-  // Question-based emotion detection for normal conversations
-  // If the response contains question words or seems to be asking for clarification, use thinking
   if (/(what do you think|how do you|why do you|where do you|when do you|which do you|who do you|do you know|can you tell me|would you like|could you|should i|what about|how about|tell me about|explain|describe|elaborate)/.test(t)) return "thinking"
 
-  // If the response is giving advice or sharing knowledge, use neutral or happy
   if (/(i recommend|i suggest|you should|you could|you might|it's best to|the best way|here's how|let me explain|i'll tell you|i can help|i know|i understand|i see|i get it|that makes sense)/.test(t)) return "neutral"
 
   return "neutral"
