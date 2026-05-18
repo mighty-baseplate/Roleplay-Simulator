@@ -38,8 +38,6 @@ Last 5 messages: ${historyText}
 User: ${messages[messages.length - 1]?.content || ""}
 Assistant:`
 
-    // Use Gemini API
-    console.log("Sending request to Gemini API...")
     const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-001" })
     
     const result = await model.generateContent(prompt)
@@ -63,12 +61,6 @@ Assistant:`
     const emotion = inferEmotionFromText(content)
     const ttsText = extractSelectiveTTSText(content) || ""
 
-    console.log("Gemini response:", {
-      content: content.substring(0, 100) + "...",
-      emotion,
-      tokensUsed
-    })
-
     return NextResponse.json({
       success: true,
       content,
@@ -78,12 +70,7 @@ Assistant:`
     })
   } catch (e: any) {
     const message = e?.message || "Unknown error"
-    console.error("Gemini API error details:", {
-      message,
-      status: e?.status,
-      statusText: e?.statusText,
-      error: e
-    })
+    console.error("Gemini API error:", message)
     return NextResponse.json({ 
       success: false, 
       error: `Gemini API Error: ${message}` 

@@ -49,8 +49,6 @@ export function useGemmaAPI(): UseGemmaAPIReturn {
           ? `Begin with exactly "${desiredAction}" followed by a space.`
           : `Begin with exactly one action word followed by a space from: smiles | nods | waves | sighs | gasps.`
 
-        // Use Gemini API through our backend route
-        console.log("Sending message to Gemini API...")
         try {
           const geminiPayload = {
             messages: [
@@ -77,8 +75,6 @@ export function useGemmaAPI(): UseGemmaAPIReturn {
               const ttsText = response.ttsText || extractSelectiveTTSText(text) || ""
               const tokensUsed = response.usage?.tokens || 0
               
-              console.log("Gemini response text:", text)
-              console.log("Gemini tokens:", tokensUsed)
               setUsage((prev) => ({ tokens: prev.tokens + tokensUsed }))
               
               return { 
