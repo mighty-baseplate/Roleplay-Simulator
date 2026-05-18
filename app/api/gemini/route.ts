@@ -19,10 +19,8 @@ export async function POST(req: Request) {
       }, { status: 400 })
     }
 
-    // Create a new GoogleGenerativeAI instance with the user's API key
     const genAI = new GoogleGenerativeAI(apiKey)
 
-    // Build conversation history
     const historyText = messages
       .slice(-5)
       .map((m: ChatMessage) => `${m.role === "user" ? "User" : characterName}: ${m.content}`)
@@ -43,21 +41,17 @@ Assistant:`
     const result = await model.generateContent(prompt)
     const response = await result.response
     
-    // Check if response is valid
     if (!response) {
       throw new Error("No response received from Gemini API")
     }
-    
+
     const content = response.text()
-    
+
     if (!content) {
       throw new Error("Empty response from Gemini API")
     }
 
-    // Calculate token usage
     const tokensUsed = response.usageMetadata?.totalTokenCount || Math.round(content.length / 4)
-
-    // Derive emotion from response content
     const emotion = inferEmotionFromText(content)
     const ttsText = extractSelectiveTTSText(content) || ""
 
