@@ -68,47 +68,43 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="text-lg md:text-xl text-gray-300/80 max-w-3xl mx-auto leading-relaxed">
-            Experience immersive conversations with AI characters. Each character has unique personalities, emotions, and responses that bring your roleplay scenarios to life.
+            Chat with AI characters that have distinct personalities, voices, and emotions. Pick a character and start talking.
           </p>
         </div>
 
-        {/* Template Boxes */}
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
-          {/* Credits Box */}
           <Card className="group relative p-8 bg-white/10 backdrop-blur-xl border border-white/20 hover:border-purple-400/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20">
             <div className="text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center text-2xl">
                 💎
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">Credits</h3>
+              <h3 className="text-xl font-bold text-white mb-3">Powered by</h3>
               <p className="text-gray-300/80 text-sm leading-relaxed">
-                Advanced AI technology powered by Google's Generative AI and ElevenLabs for realistic character interactions.
+                Google Gemini for conversation and ElevenLabs for voice. Both have free tiers — you bring your own keys.
               </p>
             </div>
           </Card>
 
-          {/* API Integration Box */}
           <Card className="group relative p-8 bg-white/10 backdrop-blur-xl border border-white/20 hover:border-indigo-400/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/20">
             <div className="text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-indigo-400 to-cyan-500 rounded-full flex items-center justify-center text-2xl">
                 ⚡
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">API Integration</h3>
+              <h3 className="text-xl font-bold text-white mb-3">Your keys, your data</h3>
               <p className="text-gray-300/80 text-sm leading-relaxed">
-                Seamless integration with cutting-edge AI services for natural language processing and text-to-speech capabilities.
+                API keys stay in your browser. Nothing is stored on a server.
               </p>
             </div>
           </Card>
 
-          {/* Character Roleplay Box */}
           <Card className="group relative p-8 bg-white/10 backdrop-blur-xl border border-white/20 hover:border-pink-400/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-pink-500/20">
             <div className="text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-pink-400 to-rose-500 rounded-full flex items-center justify-center text-2xl">
                 🎭
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">Character Roleplay</h3>
+              <h3 className="text-xl font-bold text-white mb-3">6 characters</h3>
               <p className="text-gray-300/80 text-sm leading-relaxed">
-                Engage with diverse AI characters, each with unique personalities, emotions, and interactive capabilities.
+                Gandalf, Sherlock, a sorceress, a knight, an alien DJ, and a robot. Each responds in character with matching expressions.
               </p>
             </div>
           </Card>
