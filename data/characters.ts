@@ -72,10 +72,10 @@ export const characters: Character[] = [
     },
     emotionalImages: {
       neutral: "/mystical-sorceress-neutral.jpeg",
-      happy: "/mystical-sorceress-happy-pleased.png",
+      happy: "/mystical-sorceress-happy-pleased.jpg",
       thinking: "/mystical-sorceress-thinking-contemplative.jpeg",
       sad: "/mystical-sorceress-sad-concerned.jpeg",
-      waving: "/mystical-sorceress-waving-greeting.png",
+      waving: "/mystical-sorceress-waving-greeting.jpg",
       surprised: "/mystical-sorceress-surprised-amazed.jpeg",
     },
   },

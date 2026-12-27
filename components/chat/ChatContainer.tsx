@@ -218,7 +218,7 @@ export function ChatContainer({ character }: ChatContainerProps) {
       text,
       sender: "user",
       timestamp: new Date(),
-      avatar: "/diverse-user-avatars.png",
+      avatar: "/diverse-user-avatars.jpg",
     }
 
     setMessages((prev) => [...prev, userMessage])
