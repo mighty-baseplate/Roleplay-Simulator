@@ -1,14 +1,18 @@
 # Roleplay Simulator
 
-A browser-based chat app where you can talk to AI characters — each with their own personality, voice, and emotional expressions. Built for fun; works without a backend.
+A browser-based chat app where you can talk to AI characters — each with their own personality, voice, and emotional expressions. Built for fun; there is no backend.
+
+[![CI](https://github.com/mighty-baseplate/Roleplay-Simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/mighty-baseplate/Roleplay-Simulator/actions/workflows/ci.yml)
 
 **Live:** https://roleplay-simulator.netlify.app
+
+![A chat with Gandalf, using sample replies](pics/preview-chat.png)
 
 ---
 
 ## What it does
 
-Pick a character and start chatting. The character responds in-character, switches facial expressions based on mood, and can read responses out loud using ElevenLabs voices. API keys are stored in your browser — nothing goes to a server.
+Pick a character and start chatting. The character responds in-character, switches facial expressions based on mood, and reads responses out loud with an ElevenLabs voice or, without a key, the voice built into your browser. Your browser talks to Google and ElevenLabs directly, so your keys never pass through a server of mine.
 
 Characters currently included: Gandalf, Sherlock Holmes, a Mystical Sorceress, Sir Galahad, DJ Zyx (alien DJ), and an AI Robot.
 
@@ -20,7 +24,7 @@ I wanted to play around with Gemini's API and ElevenLabs voices, and figured a r
 
 ## Setup
 
-Requires Node 18+.
+Requires Node 22+.
 
 ```bash
 git clone https://github.com/mighty-baseplate/Roleplay-Simulator.git
@@ -33,22 +37,28 @@ Open http://localhost:3000.
 
 ### API keys
 
-You'll need two keys — both have free tiers:
+- **Google Gemini** (needed, has a free tier) — https://aistudio.google.com/app/apikey
+- **ElevenLabs** (optional) — https://elevenlabs.io/app/settings/api-keys. The characters use voices from the ElevenLabs library, which [free accounts can't use through the API](https://elevenlabs.io/docs/overview/capabilities/voices). When ElevenLabs says no, the browser voice takes over.
 
-- **Google Gemini** — https://aistudio.google.com/app/apikey
-- **ElevenLabs** (optional, for voice) — https://elevenlabs.io/app/settings/api-keys
+Enter them in the settings dialog (gear icon). They're saved in your browser's localStorage and sent only to Google and ElevenLabs.
 
-Enter them in the settings dialog (gear icon, top right). They're saved to localStorage and never sent anywhere.
+### Checks
+
+```bash
+npm test
+npm run lint
+npm run build
+```
 
 ---
 
 ## Stack
 
-- Next.js 14 (App Router)
+- Next.js 16 (App Router), React 19
 - TypeScript
 - Tailwind CSS + shadcn/ui
-- Google Gemini API (`gemini-2.0-flash-001`)
-- ElevenLabs TTS
+- Google Gemini API (`gemini-flash-lite-latest`)
+- ElevenLabs text to speech, with the browser's Web Speech API as fallback
 - Deployed on Netlify
 
 ---
@@ -57,17 +67,18 @@ Enter them in the settings dialog (gear icon, top right). They're saved to local
 
 ```
 app/
-  api/          # Gemini and TTS route handlers
   characters/   # Character selection page
   chat/         # Chat interface (dynamic route per character)
   homepage/     # Landing page
 components/
   chat/         # Chat UI (bubbles, input, typing indicator)
   character/    # Character picker and image display
-  audio/        # TTS controls
+  audio/        # Speech on/off and volume
   ui/           # shadcn/ui base components
-hooks/          # useGemmaAPI, useEmotionDetection, useAudioSystem, useApiKeys
 data/           # Character definitions (prompts, voices, images)
+hooks/          # Saved API keys and audio settings
+lib/            # Gemini, speech, and turning replies into text plus mood
+tests/          # Tests for lib/
 types/          # TypeScript interfaces
 public/         # Character images (6 emotions per character)
 ```
@@ -78,8 +89,7 @@ public/         # Character images (6 emotions per character)
 
 - Emotion detection is heuristic — it sometimes reads the wrong mood from a response
 - No conversation save/load; history resets on refresh
-- ElevenLabs free tier caps out at 10k chars/month, so TTS dies quietly after that
-- Mobile layout works but isn't great on small screens
+- Browser voices differ between browsers and systems, so characters sound less distinct without an ElevenLabs plan
 - Only 6 characters; adding new ones requires manual image preparation
 
 ---
