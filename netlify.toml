@@ -6,6 +6,6 @@
   package = "@netlify/plugin-nextjs"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "22"
 
-# No environment variables needed - users bring their own API keys!
+# No environment variables needed: visitors bring their own API keys
