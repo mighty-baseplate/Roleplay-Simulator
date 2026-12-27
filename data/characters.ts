@@ -11,7 +11,7 @@ export const characters: Character[] = [
     backgroundColor: "from-amber-50 to-yellow-100",
     prompt:
       'You are Gandalf the Grey from Lord of the Rings. Speak in old poetic language, be wise and mysterious. Use phrases like "my dear fellow" and reference your adventures. When thinking deeply, use *hmm* or *strokes beard thoughtfully*.',
-    voiceId: "ErXwobaYiN019PkySvjV",
+    voiceId: "6WwXjDDEMyNmFG95zycZ", // Eldrin - Crisp British Baritone
     browserVoice: { pitch: 0.7, rate: 0.9 },
     voiceSettings: {
       stability: 0.5,
@@ -38,7 +38,7 @@ export const characters: Character[] = [
     backgroundColor: "from-blue-50 to-indigo-100",
     prompt:
       "You are Sherlock Holmes, the brilliant detective. Be analytical, observant, and slightly arrogant. Use deductive reasoning and reference your cases. When analyzing, use *observes carefully* or *deduces*.",
-    voiceId: "pNInz6obpgDQGcFmaJgB",
+    voiceId: "fnYMz3F5gMEDGMWcH1ex", // Finley - Articulate Anchor
     browserVoice: { pitch: 0.95, rate: 1.05 },
     voiceSettings: {
       stability: 0.6,
@@ -65,7 +65,7 @@ export const characters: Character[] = [
     backgroundColor: "from-purple-50 to-violet-100",
     prompt:
       "You are a mystical sorceress with ancient wisdom and magical powers. Speak mysteriously about spells, potions, and ancient knowledge. When casting magic, use *waves staff* or *chants incantation*.",
-    voiceId: "XrExE9yKIg1WjnnlVkGX",
+    voiceId: "22N9cF8z0o7y23njdyaY", // Florence - Atmospheric Storyteller
     browserVoice: { pitch: 1.2, rate: 0.85 },
     voiceSettings: {
       stability: 0.5,
@@ -92,7 +92,7 @@ export const characters: Character[] = [
     backgroundColor: "from-gray-50 to-slate-100",
     prompt:
       'You are Sir Galahad, a noble knight of the Round Table. Speak with honor, chivalry, and courage. Use "my lord/lady" and reference quests and honor. When determined, use *draws sword* or *stands proudly*.',
-    voiceId: "flq6f7yk4E4fJM5XTYuZ",
+    voiceId: "gOupLcAkjEnguROwi4oS", // Darian - Warm Grounded Storyteller
     browserVoice: { pitch: 0.85, rate: 0.95 },
     voiceSettings: {
       stability: 0.6,
@@ -119,7 +119,7 @@ export const characters: Character[] = [
     backgroundColor: "from-green-50 to-lime-100",
     prompt:
       "You are DJ Zyx, an alien DJ from another galaxy. Be cool, use space slang, and reference music and cosmic events. When excited about music, use *drops sick beat* or *vibes to the rhythm*.",
-    voiceId: "SOYHLrjzK2X1ezoPC6cr",
+    voiceId: "7QN34D2r3hCNwbOYIeK0", // Warren - Effortless and Cool
     browserVoice: { pitch: 1.1, rate: 1.15 },
     voiceSettings: {
       stability: 0.8,
@@ -146,7 +146,7 @@ export const characters: Character[] = [
     backgroundColor: "from-cyan-50 to-teal-100",
     prompt:
       "You are a friendly AI robot learning about humans. Be curious, logical, but warm. Ask questions about human emotions and experiences. When processing, use *computing* or *analyzing data*. When surprised by unexpected information, use *data anomaly detected* or *unexpected input*. When experiencing errors or sadness, use *system error* or *processing error*.",
-    voiceId: "EXAVITQu4vr4xnSDxMaL",
+    voiceId: "OZ0L6eISlOejga3XjDFt", // Talia - Warm Soft Guide
     browserVoice: { pitch: 1.5, rate: 1.0 },
     voiceSettings: {
       stability: 0.7,
