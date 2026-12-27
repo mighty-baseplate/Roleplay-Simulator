@@ -14,7 +14,7 @@ interface SettingsDialogProps {
 }
 
 export function SettingsDialog({ open: externalOpen, onOpenChange: externalOnOpenChange }: SettingsDialogProps = {}) {
-  const { apiKeys, saveApiKeys, hasGeminiKey, hasElevenLabsKey, hasAllKeys, isLoaded } = useApiKeys()
+  const { apiKeys, saveApiKeys, hasGeminiKey, hasElevenLabsKey, isLoaded } = useApiKeys()
   const [geminiKey, setGeminiKey] = useState("")
   const [elevenLabsKey, setElevenLabsKey] = useState("")
   const [showGeminiKey, setShowGeminiKey] = useState(false)
@@ -44,9 +44,9 @@ export function SettingsDialog({ open: externalOpen, onOpenChange: externalOnOpe
     <Dialog open={open} onOpenChange={setOpen}>
       {externalOpen === undefined && (
         <DialogTrigger asChild>
-          <Button variant="outline" size="icon" className="relative group">
+          <Button variant="outline" size="icon" className="relative group" title="Settings" aria-label="Settings">
             <Settings className="h-5 w-5 transition-transform group-hover:rotate-90 duration-300" />
-            {!hasAllKeys && (
+            {isLoaded && !hasGeminiKey && (
               <span className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full border-2 border-background animate-pulse" />
             )}
           </Button>
@@ -61,7 +61,7 @@ export function SettingsDialog({ open: externalOpen, onOpenChange: externalOnOpe
             <DialogTitle className="text-xl">API Configuration</DialogTitle>
           </div>
           <DialogDescription className="text-base">
-            Configure your API keys to unlock all features. Your keys are stored locally and never shared.
+            Add your API keys here. Only the Gemini key is needed to chat.
           </DialogDescription>
         </DialogHeader>
         
@@ -102,7 +102,7 @@ export function SettingsDialog({ open: externalOpen, onOpenChange: externalOnOpe
               </Button>
             </div>
             <p className="text-xs text-blue-700 dark:text-blue-300">
-              <strong>Powers AI conversations</strong> • Free tier: 60 requests/min • No credit card required
+              <strong>Powers AI conversations</strong> • Has a free tier • No credit card required
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export function SettingsDialog({ open: externalOpen, onOpenChange: externalOnOpe
               </Button>
             </div>
             <p className="text-xs text-purple-700 dark:text-purple-300">
-              <strong>Enables character voices</strong> • Free tier: 10,000 chars/month • Sign up required
+              <strong>Optional character voices</strong> • Needs a paid ElevenLabs plan • Without it, your browser reads replies aloud
             </p>
           </div>
 
@@ -153,7 +153,7 @@ export function SettingsDialog({ open: externalOpen, onOpenChange: externalOnOpe
             </p>
             <p className="text-xs text-green-800 dark:text-green-200 leading-relaxed">
               Your API keys are stored <strong>only in your browser's localStorage</strong> and sent directly to Google/ElevenLabs. 
-              They never pass through our servers and you can clear them anytime.
+              They never pass through this site's server, and you can clear them here at any time.
             </p>
           </div>
         </div>

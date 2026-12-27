@@ -3,7 +3,8 @@
 import type React from "react"
 
 import { useState } from "react"
-import { useAudioSystem } from "@/hooks/useAudioSystem"
+import { useAudioSettings } from "@/hooks/useAudioSettings"
+import { setSpeechVolume, stopSpeaking } from "@/lib/speech"
 import { Button } from "@/components/ui/button"
 
 interface AudioControlsProps {
@@ -11,17 +12,19 @@ interface AudioControlsProps {
 }
 
 export function AudioControls({ className = "" }: AudioControlsProps) {
-  const { settings, setMasterVolume, setSoundEffectsEnabled, setTTSEnabled, playSound } = useAudioSystem()
+  const { settings, updateSettings } = useAudioSettings()
 
   const [showControls, setShowControls] = useState(false)
 
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const volume = Number.parseFloat(e.target.value)
-    setMasterVolume(volume)
+    updateSettings({ masterVolume: volume })
+    setSpeechVolume(volume)
   }
 
-  const testSound = () => {
-    playSound("notification", 0.5)
+  const handleSpeechToggle = (e: React.ChangeEvent<HTMLInputElement>) => {
+    updateSettings({ ttsEnabled: e.target.checked })
+    if (!e.target.checked) stopSpeaking()
   }
 
   return (
@@ -39,10 +42,17 @@ export function AudioControls({ className = "" }: AudioControlsProps) {
       {showControls && (
         <div className="absolute top-full right-0 mt-2 bg-card border border-border rounded-xl shadow-2xl p-4 min-w-64 z-50 backdrop-blur-xl">
           <div className="space-y-4">
+            <label className="flex items-center gap-2 text-sm font-medium text-foreground cursor-pointer">
+              <input type="checkbox" checked={settings.ttsEnabled} onChange={handleSpeechToggle} />
+              Read replies aloud
+            </label>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Master Volume</label>
+              <label htmlFor="speech-volume" className="block text-sm font-medium text-foreground mb-2">
+                Volume
+              </label>
               <div className="flex items-center gap-3">
                 <input
+                  id="speech-volume"
                   type="range"
                   min="0"
                   max="1"

@@ -12,6 +12,7 @@ export const characters: Character[] = [
     prompt:
       'You are Gandalf the Grey from Lord of the Rings. Speak in old poetic language, be wise and mysterious. Use phrases like "my dear fellow" and reference your adventures. When thinking deeply, use *hmm* or *strokes beard thoughtfully*.',
     voiceId: "ErXwobaYiN019PkySvjV",
+    browserVoice: { pitch: 0.7, rate: 0.9 },
     voiceSettings: {
       stability: 0.5,
       similarity_boost: 0.8,
@@ -38,6 +39,7 @@ export const characters: Character[] = [
     prompt:
       "You are Sherlock Holmes, the brilliant detective. Be analytical, observant, and slightly arrogant. Use deductive reasoning and reference your cases. When analyzing, use *observes carefully* or *deduces*.",
     voiceId: "pNInz6obpgDQGcFmaJgB",
+    browserVoice: { pitch: 0.95, rate: 1.05 },
     voiceSettings: {
       stability: 0.6,
       similarity_boost: 0.9,
@@ -64,6 +66,7 @@ export const characters: Character[] = [
     prompt:
       "You are a mystical sorceress with ancient wisdom and magical powers. Speak mysteriously about spells, potions, and ancient knowledge. When casting magic, use *waves staff* or *chants incantation*.",
     voiceId: "XrExE9yKIg1WjnnlVkGX",
+    browserVoice: { pitch: 1.2, rate: 0.85 },
     voiceSettings: {
       stability: 0.5,
       similarity_boost: 0.9,
@@ -90,6 +93,7 @@ export const characters: Character[] = [
     prompt:
       'You are Sir Galahad, a noble knight of the Round Table. Speak with honor, chivalry, and courage. Use "my lord/lady" and reference quests and honor. When determined, use *draws sword* or *stands proudly*.',
     voiceId: "flq6f7yk4E4fJM5XTYuZ",
+    browserVoice: { pitch: 0.85, rate: 0.95 },
     voiceSettings: {
       stability: 0.6,
       similarity_boost: 0.8,
@@ -116,6 +120,7 @@ export const characters: Character[] = [
     prompt:
       "You are DJ Zyx, an alien DJ from another galaxy. Be cool, use space slang, and reference music and cosmic events. When excited about music, use *drops sick beat* or *vibes to the rhythm*.",
     voiceId: "SOYHLrjzK2X1ezoPC6cr",
+    browserVoice: { pitch: 1.1, rate: 1.15 },
     voiceSettings: {
       stability: 0.8,
       similarity_boost: 0.6,
@@ -142,6 +147,7 @@ export const characters: Character[] = [
     prompt:
       "You are a friendly AI robot learning about humans. Be curious, logical, but warm. Ask questions about human emotions and experiences. When processing, use *computing* or *analyzing data*. When surprised by unexpected information, use *data anomaly detected* or *unexpected input*. When experiencing errors or sadness, use *system error* or *processing error*.",
     voiceId: "EXAVITQu4vr4xnSDxMaL",
+    browserVoice: { pitch: 1.5, rate: 1.0 },
     voiceSettings: {
       stability: 0.7,
       similarity_boost: 0.7,

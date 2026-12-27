@@ -1,59 +1,32 @@
 "use client"
 
 import type { Message, Character } from "@/types/character"
-import { cn } from "@/lib/utils"
+import { cn, needsDarkText } from "@/lib/utils"
 import { useState, useEffect } from "react"
-import { extractSelectiveTTSText } from "@/lib/ttsUtils"
+import { spokenWords } from "@/lib/reply"
 
 interface ChatBubbleProps {
   message: Message
   character: Character
   isLatest?: boolean
-  isTTSEnabled?: boolean
   showAvatar?: boolean
   compact?: boolean
   showName?: boolean
   seen?: boolean
 }
 
-export function ChatBubble({ message, character, isLatest, isTTSEnabled = true, showAvatar = true, compact = false, showName = false, seen = false }: ChatBubbleProps) {
+export function ChatBubble({ message, character, isLatest, showAvatar = true, compact = false, showName = false, seen = false }: ChatBubbleProps) {
   const isUser = message.sender === "user"
+  const ownText = needsDarkText(character.themeColor) ? "text-gray-900" : "text-white"
   const [isVisible, setIsVisible] = useState(false)
-  // TTS playback disabled for now; keep only ttsText extraction
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 100)
     return () => clearTimeout(timer)
   }, [])
 
-  const extractTTSText = (text: string): string | null => {
-    // Use the new selective TTS extraction logic
-    return extractSelectiveTTSText(text)
-  }
-
-  const ttsText = !isUser ? extractTTSText(message.text) : null
-
-  // Hide EMOTION tags and remove action cues entirely (no asterisk text; remove leading action words like "Waves.")
-  const displayText = (message.text || "")
-    // remove any EMOTION: lines
-    .replace(/(^|\n)EMOTION:\s*(happy|sad|angry|surprised|thinking|neutral|greeting)\s*/gi, " ")
-    // remove any asterisk-wrapped actions entirely
-    .replace(/\*[^*]*\*/g, " ")
-    // remove leading parenthetical directions like (smiles)
-    .replace(/^\([^)]*\)\s*/g, "")
-    // remove leading action words like "Waves." or "Smiles:"
-    .replace(/^(?:Waves|Smiles|Nods|Sighs|Gasps|Laughs|Chuckles|Grins|Strokes beard thoughtfully|Strokes beard|Greets|Bows|Tips hat|Salutes)\.?\s+/i, "")
-    // remove character names from the text (like "Mystical Sorceress:")
-    .replace(/^(?:Mystical Sorceress|Sir Galahad|Gandalf the Grey|Sherlock Holmes|AI Robot|DJ Zyx):\s*/i, "")
-    // collapse whitespace
-    .replace(/\s+/g, " ")
-    .trim()
-
-  useEffect(() => {
-    // No-op: playback removed per spec
-  }, [isLatest, isTTSEnabled, ttsText, isUser, character])
-
-  const handleToggleTTS = () => {}
+  // Characters act out their mood with their picture, so their stage directions are hidden.
+  const displayText = isUser ? message.text : spokenWords(message.text)
 
   return (
     <div
@@ -93,7 +66,7 @@ export function ChatBubble({ message, character, isLatest, isTTSEnabled = true, 
           className={cn(
             "rounded-2xl px-5 py-3 md:py-4 shadow-lg transition-all duration-300 hover:shadow-xl",
             isUser
-              ? "text-white rounded-br-md ml-auto"
+              ? cn(ownText, "rounded-br-md ml-auto")
               : "text-foreground rounded-bl-md border-l-4 bg-card/80 backdrop-blur",
             isLatest && "animate-pulse-once",
           )}
@@ -109,12 +82,10 @@ export function ChatBubble({ message, character, isLatest, isTTSEnabled = true, 
                 }
           }
         >
-          <p className={cn("text-sm leading-relaxed font-medium", isUser ? "text-white" : "text-foreground")}>{displayText}</p>
-
-          {/* Hide TTS cue from chat bubble to keep UI focused on relevant content */}
+          <p className={cn("text-sm leading-relaxed font-medium", isUser ? ownText : "text-foreground")}>{displayText}</p>
 
           <div className={cn("flex items-center justify-between pt-2 border-t border-border/60", compact ? "mt-2" : "mt-3") }>
-            <p className={cn("text-xs opacity-80 font-medium", isUser ? "text-white/80" : "text-muted-foreground") }>
+            <p className={cn("text-xs opacity-80 font-medium", isUser ? ownText : "text-muted-foreground") }>
               {message.timestamp.toLocaleTimeString([], {
                 hour: "2-digit",
                 minute: "2-digit",
@@ -122,11 +93,11 @@ export function ChatBubble({ message, character, isLatest, isTTSEnabled = true, 
             </p>
 
             {isUser && isLatest && (
-              <span className="text-[10px] text-white/80 ml-2">Delivered</span>
+              <span className="text-[10px] opacity-80 ml-2">Delivered</span>
             )}
           </div>
           {isUser && seen && (
-            <div className="mt-1 text-[10px] text-white/70 text-right">Seen</div>
+            <div className="mt-1 text-[10px] opacity-70 text-right">Seen</div>
           )}
         </div>
 

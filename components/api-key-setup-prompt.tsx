@@ -8,19 +8,19 @@ import { useApiKeys } from "@/hooks/useApiKeys"
 import { SettingsDialog } from "./settings-dialog"
 
 export function ApiKeySetupPrompt() {
-  const { hasAllKeys, isLoaded } = useApiKeys()
+  const { hasGeminiKey, isLoaded } = useApiKeys()
   const [open, setOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   useEffect(() => {
-    if (isLoaded && !hasAllKeys) {
+    if (isLoaded && !hasGeminiKey) {
       // Show prompt after a short delay for better UX
       const timer = setTimeout(() => setOpen(true), 500)
       return () => clearTimeout(timer)
     } else {
       setOpen(false)
     }
-  }, [isLoaded, hasAllKeys])
+  }, [isLoaded, hasGeminiKey])
 
   const handleOpenSettings = () => {
     setOpen(false)
@@ -41,7 +41,7 @@ export function ApiKeySetupPrompt() {
             <DialogTitle className="text-2xl">Welcome! Let's Get Started</DialogTitle>
           </div>
           <DialogDescription className="text-base pt-2">
-            To use this AI roleplay chat, you'll need to configure your own API keys. Don't worry - it's free and takes just 2 minutes!
+            To chat, you'll need your own Gemini API key. It's free and takes about 2 minutes.
           </DialogDescription>
         </DialogHeader>
 
@@ -55,7 +55,7 @@ export function ApiKeySetupPrompt() {
                 <ul className="space-y-2 text-sm text-blue-800 dark:text-blue-200">
                   <li className="flex items-center gap-2">
                     <span className="text-blue-500">✓</span>
-                    <span><strong>Free tiers available</strong> - No credit card required to start</span>
+                    <span><strong>Free to start</strong> - Gemini has a free tier, no credit card required</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-blue-500">✓</span>
@@ -97,14 +97,14 @@ export function ApiKeySetupPrompt() {
                 <span className="text-2xl">2️⃣</span>
                 <div className="flex-1">
                   <h5 className="font-semibold mb-1">ElevenLabs API Key</h5>
-                  <p className="text-sm text-muted-foreground mb-2">Enables character voices</p>
+                  <p className="text-sm text-muted-foreground mb-2">Optional: gives each character their own voice. Needs a paid plan. Without it, your browser reads replies aloud.</p>
                   <a 
                     href="https://elevenlabs.io/app/settings/api-keys" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-sm text-blue-600 hover:underline font-medium"
                   >
-                    Get free key at elevenlabs.io →
+                    Get a key at elevenlabs.io →
                   </a>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export function ApiKeySetupPrompt() {
             <div className="flex items-start gap-3">
               <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-500 mt-0.5 flex-shrink-0" />
               <p className="text-sm text-amber-800 dark:text-amber-200">
-                Once you have your keys, click the <strong>Settings</strong> button (⚙️) at the top to enter them.
+                Once you have your key, click the <strong>Settings</strong> button (⚙️) at the top to enter it.
               </p>
             </div>
           </div>

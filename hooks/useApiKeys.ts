@@ -1,74 +1,22 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useSyncExternalStore } from "react"
+import { createStoredValue } from "@/lib/store"
 
-interface ApiKeys {
-  geminiApiKey: string
-  elevenLabsApiKey: string
-}
+const store = createStoredValue("roleplay_api_keys", { geminiApiKey: "", elevenLabsApiKey: "" })
 
-const STORAGE_KEY = "roleplay_api_keys"
+const noSubscription = () => () => {}
 
 export function useApiKeys() {
-  const [apiKeys, setApiKeys] = useState<ApiKeys>({
-    geminiApiKey: "",
-    elevenLabsApiKey: "",
-  })
-  const [isLoaded, setIsLoaded] = useState(false)
-
-  // Load API keys from localStorage on mount
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored) {
-        const parsed = JSON.parse(stored)
-        setApiKeys(parsed)
-      }
-    } catch (error) {
-      console.error("Failed to load API keys:", error)
-    } finally {
-      setIsLoaded(true)
-    }
-  }, [])
-
-  // Save API keys to localStorage
-  const saveApiKeys = useCallback((keys: Partial<ApiKeys>) => {
-    setApiKeys((prev) => {
-      const updated = { ...prev, ...keys }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
-      } catch (error) {
-        console.error("Failed to save API keys:", error)
-      }
-      return updated
-    })
-  }, [])
-
-  // Clear all API keys
-  const clearApiKeys = useCallback(() => {
-    setApiKeys({
-      geminiApiKey: "",
-      elevenLabsApiKey: "",
-    })
-    try {
-      localStorage.removeItem(STORAGE_KEY)
-    } catch (error) {
-      console.error("Failed to clear API keys:", error)
-    }
-  }, [])
-
-  // Check if API keys are configured
-  const hasGeminiKey = Boolean(apiKeys.geminiApiKey?.trim())
-  const hasElevenLabsKey = Boolean(apiKeys.elevenLabsApiKey?.trim())
-  const hasAllKeys = hasGeminiKey && hasElevenLabsKey
+  const apiKeys = store.use()
+  // False while the server's HTML is on screen, when the saved keys are not known yet.
+  const isLoaded = useSyncExternalStore(noSubscription, () => true, () => false)
 
   return {
     apiKeys,
-    saveApiKeys,
-    clearApiKeys,
-    hasGeminiKey,
-    hasElevenLabsKey,
-    hasAllKeys,
+    saveApiKeys: store.set,
+    hasGeminiKey: Boolean(apiKeys.geminiApiKey.trim()),
+    hasElevenLabsKey: Boolean(apiKeys.elevenLabsApiKey.trim()),
     isLoaded,
   }
 }

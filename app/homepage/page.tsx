@@ -1,6 +1,5 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -9,27 +8,6 @@ import { SettingsDialog } from "@/components/settings-dialog"
 
 export default function HomePage() {
   const router = useRouter()
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [scrollY, setScrollY] = useState(0)
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
-    }
-
-    const handleScroll = () => {
-      setScrollY(window.scrollY)
-    }
-
-    window.addEventListener('mousemove', handleMouseMove)
-    window.addEventListener('scroll', handleScroll)
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
-
   const handleEnterSimulator = () => {
     router.push('/characters')
   }
@@ -80,7 +58,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Powered by</h3>
               <p className="text-gray-300/80 text-sm leading-relaxed">
-                Google Gemini for conversation and ElevenLabs for voice. Both have free tiers — you bring your own keys.
+                Google Gemini for conversation, with your own free key. ElevenLabs or your browser for voice.
               </p>
             </div>
           </Card>
@@ -92,7 +70,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Your keys, your data</h3>
               <p className="text-gray-300/80 text-sm leading-relaxed">
-                API keys stay in your browser. Nothing is stored on a server.
+                API keys stay in your browser and go straight to Google and ElevenLabs.
               </p>
             </div>
           </Card>

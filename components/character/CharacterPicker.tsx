@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { characters } from "@/data/characters"
+import { needsDarkText } from "@/lib/utils"
 import type { Character } from "@/types/character"
 import { SettingsDialog } from "@/components/settings-dialog"
 
@@ -69,12 +70,6 @@ export function CharacterPicker() {
     }
   }, [])
 
-  const needsDarkText = (themeColor: string) => {
-    // Colors that need dark text for better contrast
-    const lightColors = ["#FFD700", "#00CED1", "#39FF14"] // Gold, Cyan, Bright Green
-    return lightColors.includes(themeColor)
-  }
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-slate-900 dark:via-blue-900 dark:to-purple-900 p-4">
       <div className="max-w-7xl mx-auto">
@@ -121,7 +116,6 @@ export function CharacterPicker() {
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
               onSelect={handleCharacterSelect}
-              needsDarkText={needsDarkText}
             />
           ))}
         </div>
@@ -141,12 +135,12 @@ export function CharacterPicker() {
             <div className="group bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-8 border border-white/60 dark:border-gray-700/60 hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-500 hover:scale-105 hover:shadow-xl">
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🔊</div>
               <h3 className="font-bold text-gray-900 dark:text-white mb-3 text-lg">Professional Voice</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">ElevenLabs AI voices bring characters to life with natural speech patterns and intonation</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Characters read their replies aloud with ElevenLabs voices, or with your browser if you have no key</p>
             </div>
             <div className="group bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-8 border border-white/60 dark:border-gray-700/60 hover:border-pink-300 dark:hover:border-pink-600 transition-all duration-500 hover:scale-105 hover:shadow-xl">
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🤖</div>
               <h3 className="font-bold text-gray-900 dark:text-white mb-3 text-lg">Smart Conversations</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Powered by Google Gemini Flash 1.5 AI for intelligent and contextually aware responses</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Powered by Google Gemini for intelligent and contextually aware responses</p>
             </div>
           </div>
         </div>
@@ -164,7 +158,6 @@ type CharacterCardProps = {
   onMouseEnter: (c: Character) => void
   onMouseLeave: (id: string) => void
   onSelect: (c: Character) => void
-  needsDarkText: (themeColor: string) => boolean
 }
 
 const CharacterCard = ({
@@ -176,7 +169,6 @@ const CharacterCard = ({
   onMouseEnter,
   onMouseLeave,
   onSelect,
-  needsDarkText,
 }: CharacterCardProps) => {
   return (
     <Card

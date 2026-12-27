@@ -1,11 +1,12 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import type { Character } from "@/types/character"
+import type { Emotion } from "@/lib/reply"
 
 interface DynamicCharacterImageProps {
   character: Character
-  emotion: string
+  emotion: Emotion
   size?: "sm" | "md" | "lg" | "xl" | "xxl"
   className?: string
   showEmotionIndicator?: boolean
@@ -28,61 +29,20 @@ export function DynamicCharacterImage({
 }: DynamicCharacterImageProps) {
   const [currentImage, setCurrentImage] = useState(character.emotionalImages[emotion] || character.avatar)
   const [isTransitioning, setIsTransitioning] = useState(false)
-  const [preloadedImages, setPreloadedImages] = useState<Set<string>>(new Set())
-  const imageRef = useRef<HTMLImageElement>(null)
 
-  // Preload all emotional images for this character
+  // Load every expression up front so the face changes without a flicker.
   useEffect(() => {
-    const preloadImages = async () => {
-      const imagesToPreload = Object.values(character.emotionalImages)
-      console.log(`[DynamicCharacterImage] Preloading images for ${character.name}:`, imagesToPreload)
-      
-      const preloadPromises = imagesToPreload.map((src) => {
-        return new Promise<string>((resolve, reject) => {
-          const img = new Image()
-          img.onload = () => {
-            console.log(`[DynamicCharacterImage] Successfully loaded: ${src}`)
-            resolve(src)
-          }
-          img.onerror = (error) => {
-            console.error(`[DynamicCharacterImage] Failed to load: ${src}`, error)
-            reject(src)
-          }
-          img.src = src
-        })
-      })
-
-      try {
-        const loaded = await Promise.allSettled(preloadPromises)
-        const successful = loaded
-          .filter((result) => result.status === "fulfilled")
-          .map((result) => (result as PromiseFulfilledResult<string>).value)
-        const failed = loaded
-          .filter((result) => result.status === "rejected")
-          .map((result) => (result as PromiseRejectedResult).reason)
-
-        console.log(`[DynamicCharacterImage] Successfully loaded ${successful.length}/${imagesToPreload.length} images for ${character.name}`)
-        if (failed.length > 0) {
-          console.warn(`[DynamicCharacterImage] Failed to load ${failed.length} images for ${character.name}:`, failed)
-        }
-
-        setPreloadedImages(new Set(successful))
-      } catch (error) {
-        console.warn("[DynamicCharacterImage] Some images failed to preload:", error)
-      }
-    }
-
-    preloadImages()
+    Object.values(character.emotionalImages).forEach((src) => {
+      new Image().src = src
+    })
   }, [character])
 
   // Handle emotion changes with smooth transitions
   useEffect(() => {
     const newImage = character.emotionalImages[emotion] || character.avatar
-    console.log(`[DynamicCharacterImage] Emotion change for ${character.name}: ${emotion} -> ${newImage}`)
 
     if (newImage !== currentImage) {
-      console.log(`[DynamicCharacterImage] Changing image from ${currentImage} to ${newImage}`)
-      setIsTransitioning(true)
+        setIsTransitioning(true)
 
       // Short delay for transition effect
       setTimeout(() => {
@@ -92,7 +52,7 @@ export function DynamicCharacterImage({
     }
   }, [emotion, character, currentImage])
 
-  const getEmotionColor = (emotion: string) => {
+  const getEmotionColor = (emotion: Emotion) => {
     const emotionColors = {
       happy: "#22C55E",
       sad: "#EF4444",
@@ -107,7 +67,6 @@ export function DynamicCharacterImage({
   return (
     <div className={`relative ${sizeClasses[size]} ${className}`}>
       <img
-        ref={imageRef}
         src={currentImage || "/placeholder.svg"}
         alt={`${character.name} - ${emotion}`}
         className={`w-full h-full rounded-full border-3 border-white shadow-lg object-cover transition-all duration-300 ${

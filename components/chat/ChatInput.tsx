@@ -1,7 +1,5 @@
 "use client"
 
-import { cn } from "@/lib/utils"
-
 import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
@@ -12,12 +10,12 @@ import type { Character } from "@/types/character"
 interface ChatInputProps {
   onSendMessage: (message: string) => void
   disabled?: boolean
+  placeholder: string
   character: Character
 }
 
-export function ChatInput({ onSendMessage, disabled, character }: ChatInputProps) {
+export function ChatInput({ onSendMessage, disabled, placeholder, character }: ChatInputProps) {
   const [message, setMessage] = useState("")
-  const [isListening, setIsListening] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -41,11 +39,6 @@ export function ChatInput({ onSendMessage, disabled, character }: ChatInputProps
     }
   }
 
-  const toggleVoiceInput = () => {
-    setIsListening(!isListening)
-    console.log("[v0] Voice input toggled:", !isListening)
-  }
-
   return (
     <form onSubmit={handleSubmit} className="flex gap-3 items-end">
       <div className="flex-1 relative">
@@ -54,14 +47,13 @@ export function ChatInput({ onSendMessage, disabled, character }: ChatInputProps
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={disabled ? `${character.name} is typing...` : `Message ${character.name}...`}
+          placeholder={placeholder}
           disabled={disabled}
-          className="pr-24 py-4 text-base rounded-full border-2 transition-all duration-200 focus:ring-2 bg-card text-foreground shadow-sm"
+          className="px-5 py-4 text-base rounded-full border-2 transition-all duration-200 focus:ring-2 bg-card text-foreground shadow-sm"
           style={{
             borderColor: `${character.themeColor}30`,
           }}
         />
-        {/* Mic button removed for cleaner UI */}
       </div>
 
       <Button
@@ -73,6 +65,7 @@ export function ChatInput({ onSendMessage, disabled, character }: ChatInputProps
           borderColor: character.themeColor,
         }}
         title="Send"
+        aria-label="Send"
       >
         ➤
       </Button>

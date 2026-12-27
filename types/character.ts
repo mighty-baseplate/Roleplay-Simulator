@@ -7,7 +7,8 @@ export interface Character {
   themeColor: string
   backgroundColor: string
   prompt: string
-  voiceId: string
+  voiceId: string // from the ElevenLabs voice library
+  browserVoice: { pitch: number; rate: number }
   voiceSettings: {
     stability: number
     similarity_boost: number
@@ -22,10 +23,6 @@ export interface Character {
     waving: string
     surprised: string
   }
-  soundEffects?: {
-    typing?: string
-    notification?: string
-  }
 }
 
 export interface Message {
@@ -34,22 +31,6 @@ export interface Message {
   sender: "user" | "ai"
   timestamp: Date
   avatar: string
-  characterId?: string
   emotion?: string
-  ttsText?: string
-  audioUrl?: string
-}
-
-export interface AudioState {
-  isTTSEnabled: boolean
-  currentlyPlaying: string | null
-  soundEffectsEnabled: boolean
-  volume: {
-    tts: number
-    effects: number
-  }
-  elevenLabsUsage: {
-    charactersUsed: number
-    limit: number
-  }
+  failed?: boolean
 }
